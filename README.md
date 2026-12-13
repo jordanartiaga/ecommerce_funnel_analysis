@@ -67,6 +67,13 @@ Rather than importing the entire raw dataset directly into Power BI, I used MySQ
 - Used charts and visualizations to highlight conversion rates and drop-off patterns.
 - Compared funnel performance across devices and acquisition channels.
 - Presented key findings in a clear and easy-to-understand format.
+
+<details>
+  <summary>Click to view the PowerBI Dashboard</summary>
+  
+- [PowerBI Dashboard](PowerBI/FUNNEL_ANALYSIS.png)
+
+</details>
   
 **3. Business Acumen & Analytical Thinking**
   
