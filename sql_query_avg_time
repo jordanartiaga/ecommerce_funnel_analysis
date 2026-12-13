@@ -1,0 +1,8 @@
+-- AVERAGE TIME SPENT ON EACH STAGES
+
+SELECT 
+TIME_FORMAT(SEC_TO_TIME(ROUND(AVG(TIMESTAMPDIFF(SECOND, landing_timestamp, product_view_timestamp)))), '%i:%s') AS homepage_to_ProductPage,
+TIME_FORMAT(SEC_TO_TIME(ROUND(AVG(TIMESTAMPDIFF(SECOND, product_view_timestamp, add_to_cart_timestamp)))), '%i:%s') AS ProductPage_to_AddToCart,
+TIME_FORMAT(SEC_TO_TIME(ROUND(AVG(TIMESTAMPDIFF(SECOND, add_to_cart_timestamp, checkout_start_timestamp)))), '%i:%s') AS AddToCart_to_Checkout,
+TIME_FORMAT(SEC_TO_TIME(ROUND(AVG(TIMESTAMPDIFF(SECOND, checkout_start_timestamp, purchase_timestamp)))), '%i:%s') AS Checkout_to_Purchase
+FROM ecommerce_funnel_staging2;
