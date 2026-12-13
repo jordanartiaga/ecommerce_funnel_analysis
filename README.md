@@ -33,7 +33,7 @@ A high volume of website traffic does not necessarily translate into sales. By e
 
 ---
 ## **About the Dataset**
-This project uses a synthetic dataset called ecommerce_funnel_dataset, which captures user interactions throughout the e-commerce journey, starting from the homepage visit through to the final purchase.
+This project uses a synthetic dataset called [ecommerce_funnel_dataset](ecommerce_funnel_dataset.csv), which captures user interactions throughout the e-commerce journey, starting from the homepage visit through to the final purchase.
 The dataset covers the period from September 2026 to November 2026 and includes information about user sessions, funnel activities, devices, acquisition channels, and user types.
 Before conducting the analysis, the raw dataset was imported into MySQL for data cleaning, standardization, and preparation.
 
