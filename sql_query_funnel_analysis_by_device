@@ -1,4 +1,4 @@
---
+-- FUNNEL ANALYSIS BY DEVICE
 
 SELECT
 device_type,
