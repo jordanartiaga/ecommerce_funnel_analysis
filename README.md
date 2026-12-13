@@ -1,4 +1,4 @@
-<h1> E-Commerce Funnel Analysis | September – November 2026 </h1>
+<h1> 📊E-Commerce Funnel Analysis | September – November 2026 </h1>
 
 **Tools: MySQL | Power BI**
 
