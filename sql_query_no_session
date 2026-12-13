@@ -1,0 +1,8 @@
+-- NO OF SESSION LANDED TO PLATFORM AND PURCHASED
+
+SELECT
+customer_segment,
+COUNT(landing_timestamp) AS homepage,
+COUNT(purchase_timestamp) AS purchased
+FROM ecommerce_funnel_staging2
+GROUP BY customer_segment;
