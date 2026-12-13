@@ -1,9 +1,18 @@
 -- FUNNEL ANALYSIS
 
 SELECT
+CASE
+WHEN landing_timestamp >= '2026-09-01 00:00:00' 
+AND landing_timestamp < '2026-10-01 00:00:00' THEN 'SEPT 2026'
+WHEN landing_timestamp >= '2026-10-01 00:00:00' 
+AND landing_timestamp < '2026-11-01 00:00:00' THEN 'OCT 2026'
+WHEN landing_timestamp >= '2026-11-01 00:00:00' 
+AND landing_timestamp < '2026-12-01 00:00:00' THEN 'NOV 2026'
+END AS `month`,
 COUNT(landing_timestamp) AS homepage,
 COUNT(product_view_timestamp) AS product_page,
 COUNT(add_to_cart_timestamp) AS add_to_cart,
 COUNT(checkout_start_timestamp) AS check_out,
 COUNT(purchase_timestamp) AS purchased
-FROM ecommerce_funnel_staging2;
+FROM ecommerce_funnel_staging2
+GROUP BY `month`;
