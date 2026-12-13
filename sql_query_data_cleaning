@@ -1,0 +1,248 @@
+SELECT *
+FROM ecommerce_funnel;
+
+-- DATA CLEANING
+
+	-- Creating staging table or worksheet table
+
+CREATE TABLE ecommerce_funnel_staging
+LIKE ecommerce_funnel;
+
+INSERT ecommerce_funnel_staging
+SELECT *
+FROM ecommerce_funnel;
+
+
+	-- Remove Duplicates
+
+SELECT *,
+ROW_NUMBER () OVER( PARTITION BY
+session_id, user_id, emirate, device_type, acquisition_channel, customer_segment, product_category, landing_timestamp, product_view_timestamp, add_to_cart_timestamp, checkout_start_timestamp, purchase_timestamp, cart_value_aed, payment_method, delivery_option, promo_code, checkout_exit_reason) AS row_num
+FROM ecommerce_funnel_staging;
+
+WITH duplicate_cte AS
+(
+SELECT *,
+ROW_NUMBER () OVER( PARTITION BY
+session_id, user_id, emirate, device_type, acquisition_channel, customer_segment, product_category, landing_timestamp, product_view_timestamp, add_to_cart_timestamp, checkout_start_timestamp, purchase_timestamp, cart_value_aed, payment_method, delivery_option, promo_code, checkout_exit_reason) AS row_num
+FROM ecommerce_funnel_staging
+)
+SELECT *
+FROM duplicate_cte
+WHERE row_num > 1;
+
+CREATE TABLE `ecommerce_funnel_staging2` (
+  `session_id` text,
+  `user_id` text,
+  `emirate` text,
+  `device_type` text,
+  `acquisition_channel` text,
+  `customer_segment` text,
+  `product_category` text,
+  `landing_timestamp` text,
+  `product_view_timestamp` text,
+  `add_to_cart_timestamp` text,
+  `checkout_start_timestamp` text,
+  `purchase_timestamp` text,
+  `cart_value_aed` text,
+  `payment_method` text,
+  `delivery_option` text,
+  `promo_code` text,
+  `checkout_exit_reason` text,
+  `row_num` INT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+INSERT INTO ecommerce_funnel_staging2
+SELECT *,
+ROW_NUMBER () OVER( PARTITION BY
+session_id, user_id, emirate, device_type, acquisition_channel, customer_segment, product_category, landing_timestamp, product_view_timestamp, add_to_cart_timestamp, checkout_start_timestamp, purchase_timestamp, cart_value_aed, payment_method, delivery_option, promo_code, checkout_exit_reason) AS row_num
+FROM ecommerce_funnel_staging;
+
+SELECT *
+FROM ecommerce_funnel_staging2
+WHERE row_num > 1;
+
+DELETE
+FROM ecommerce_funnel_staging2
+WHERE row_num > 1;
+
+ALTER TABLE ecommerce_funnel_staging2
+DROP COLUMN row_num;
+
+
+	-- Standardize the Data
+
+SELECT 
+session_id, TRIM(session_id),
+user_id, TRIM(user_id),
+emirate, TRIM(emirate),
+device_type, TRIM(device_type),
+acquisition_channel, TRIM(acquisition_channel),
+customer_segment, TRIM(customer_segment),
+product_category, TRIM(product_category),
+payment_method, TRIM(payment_method),
+delivery_option, TRIM(delivery_option),
+promo_code, TRIM(promo_code),
+checkout_exit_reason, TRIM(checkout_exit_reason)
+FROM ecommerce_funnel_staging2;
+
+UPDATE ecommerce_funnel_staging2
+SET 
+session_id = TRIM(session_id),
+user_id = TRIM(user_id),
+emirate = TRIM(emirate),
+device_type = TRIM(device_type),
+acquisition_channel = TRIM(acquisition_channel),
+customer_segment = TRIM(customer_segment),
+product_category = TRIM(product_category),
+payment_method = TRIM(payment_method),
+delivery_option = TRIM(delivery_option),
+promo_code = TRIM(promo_code),
+checkout_exit_reason = TRIM(checkout_exit_reason);
+
+        
+SELECT DISTINCT emirate
+FROM ecommerce_funnel_staging2
+ORDER BY 1;
+
+SELECT DISTINCT emirate AS old_emirate,
+CASE emirate
+	WHEN 'Abu Dhabi' THEN 'Abu Dhabi'
+    WHEN 'AbuDhabi' THEN 'Abu Dhabi'
+    WHEN 'Ajman' THEN 'Ajman'
+    WHEN 'Dubai' THEN 'Dubai'
+    WHEN 'Dxb' THEN 'Dubai'
+    WHEN 'Fujairah' THEN 'Fujairah'
+    WHEN 'RAK' THEN 'Ras Al Khaimah'
+	WHEN 'Ras Al Khaimah' THEN 'Ras Al Khaimah'
+    WHEN 'Sharjah' THEN 'Sharjah'
+    WHEN 'SHJ' THEN 'Sharjah'
+	WHEN 'UAQ' THEN 'Umm Al Quwain'
+	WHEN 'Umm Al Quwain' THEN 'Umm Al Quwain'
+END AS new_emirate
+FROM ecommerce_funnel_staging2
+ORDER BY 1;
+
+UPDATE ecommerce_funnel_staging2
+SET emirate = CASE emirate
+	WHEN 'Abu Dhabi' THEN 'Abu Dhabi'
+    WHEN 'AbuDhabi' THEN 'Abu Dhabi'
+    WHEN 'Ajman' THEN 'Ajman'
+    WHEN 'Dubai' THEN 'Dubai'
+    WHEN 'Dxb' THEN 'Dubai'
+    WHEN 'Fujairah' THEN 'Fujairah'
+    WHEN 'RAK' THEN 'Ras Al Khaimah'
+	WHEN 'Ras Al Khaimah' THEN 'Ras Al Khaimah'
+    WHEN 'Sharjah' THEN 'Sharjah'
+    WHEN 'SHJ' THEN 'Sharjah'
+	WHEN 'UAQ' THEN 'Umm Al Quwain'
+	WHEN 'Umm Al Quwain' THEN 'Umm Al Quwain' 
+END;
+
+
+SELECT DISTINCT acquisition_channel
+FROM ecommerce_funnel_staging2
+ORDER BY 1;
+
+UPDATE ecommerce_funnel_staging2
+SET acquisition_channel = 'Organic Search'
+WHERE acquisition_channel = 'organic search';
+
+SELECT DISTINCT device_type
+FROM ecommerce_funnel_staging2
+WHERE device_type LIKE 'Mobile App%';
+
+UPDATE ecommerce_funnel_staging2
+SET device_type = 'Mobile App'
+WHERE device_type LIKE 'Mobile App%';
+
+UPDATE ecommerce_funnel_staging2
+SET user_id = NULL
+WHERE user_id = '';
+
+UPDATE ecommerce_funnel_staging2
+SET product_view_timestamp = NULL
+WHERE product_view_timestamp = '';
+
+UPDATE ecommerce_funnel_staging2
+SET add_to_cart_timestamp = NULL
+WHERE add_to_cart_timestamp = '';
+
+UPDATE ecommerce_funnel_staging2
+SET checkout_start_timestamp = NULL
+WHERE checkout_start_timestamp = '';
+
+UPDATE ecommerce_funnel_staging2
+SET purchase_timestamp = NULL
+WHERE purchase_timestamp = '';
+
+UPDATE ecommerce_funnel_staging2
+SET cart_value_aed = NULL
+WHERE cart_value_aed = '';
+
+UPDATE ecommerce_funnel_staging2
+SET payment_method = NULL
+WHERE payment_method = '';
+
+UPDATE ecommerce_funnel_staging2
+SET delivery_option = NULL
+WHERE delivery_option = '';
+
+UPDATE ecommerce_funnel_staging2
+SET promo_code = NULL
+WHERE promo_code = '';
+
+UPDATE ecommerce_funnel_staging2
+SET checkout_exit_reason = NULL
+WHERE checkout_exit_reason = '';
+
+
+
+SELECT cart_value_aed
+FROM ecommerce_funnel_staging2
+WHERE cart_value_aed REGEXP '[A-Za-z]';
+
+SELECT 
+cart_value_aed,
+TRIM(LEADING 'AED ' FROM cart_value_aed)
+FROM ecommerce_funnel_staging2
+WHERE cart_value_aed LIKE 'AED%';
+
+UPDATE ecommerce_funnel_staging2
+SET cart_value_aed = 
+TRIM(LEADING 'AED ' FROM cart_value_aed)
+WHERE cart_value_aed LIKE 'AED%';
+
+SELECT *
+FROM ecommerce_funnel_staging2
+WHERE cart_value_aed LIKE '%-%';
+
+SELECT cart_value_aed,
+TRIM(LEADING '-' FROM cart_value_aed)
+FROM ecommerce_funnel_staging2
+WHERE cart_value_aed LIKE '%-%';
+
+UPDATE ecommerce_funnel_staging2
+SET cart_value_aed =
+TRIM(LEADING '-' FROM cart_value_aed)
+WHERE cart_value_aed LIKE '%-%';
+
+ALTER TABLE ecommerce_funnel_staging2
+MODIFY COLUMN cart_value_aed DECIMAL(10, 2);
+
+UPDATE ecommerce_funnel_staging2
+SET landing_timestamp = STR_TO_DATE(landing_timestamp, '%Y-%m-%d %H:%i:%s'),
+product_view_timestamp = STR_TO_DATE(product_view_timestamp, '%Y-%m-%d %H:%i:%s'),
+checkout_start_timestamp = STR_TO_DATE(checkout_start_timestamp, '%Y-%m-%d %H:%i:%s'),
+purchase_timestamp = STR_TO_DATE(purchase_timestamp, '%Y-%m-%d %H:%i:%s'),
+add_to_cart_timestamp = STR_TO_DATE(add_to_cart_timestamp, '%Y-%m-%d %H:%i:%s');
+
+ALTER TABLE ecommerce_funnel_staging2
+MODIFY COLUMN landing_timestamp DATETIME,
+MODIFY COLUMN product_view_timestamp DATETIME,
+MODIFY COLUMN checkout_start_timestamp DATETIME,
+MODIFY COLUMN purchase_timestamp DATETIME,
+MODIFY COLUMN add_to_cart_timestamp DATETIME;
+
+
