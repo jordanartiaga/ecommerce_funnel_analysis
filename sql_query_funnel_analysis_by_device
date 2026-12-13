@@ -1,0 +1,11 @@
+--
+
+SELECT
+device_type,
+COUNT(landing_timestamp) AS homepage,
+COUNT(product_view_timestamp) AS product_page,
+COUNT(add_to_cart_timestamp) AS add_to_cart,
+COUNT(checkout_start_timestamp) AS check_out,
+COUNT(purchase_timestamp) AS purchased
+FROM ecommerce_funnel_staging2
+GROUP BY device_type;
