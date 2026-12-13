@@ -49,7 +49,7 @@ Before conducting the analysis, the raw dataset was imported into MySQL for data
 Rather than importing the entire raw dataset directly into Power BI, I used MySQL to handle the data preparation and analysis first. This helped keep the reporting process more structured and efficient.
 
 <details>
-  <summary>Click to view the 6 SQL queries</summary>
+  <summary>Click to view the SQL queries</summary>
 
 - [Data Cleaning](sql_query/sql_query_data_cleaning)
 - [General Funnel Analysis](sql_query/sql_query_funnel_analysis)
