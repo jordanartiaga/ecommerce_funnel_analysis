@@ -1,0 +1,8 @@
+-- NO OF SESSION BY ACQUISITION CHANNEL
+
+SELECT
+acquisition_channel,
+COUNT(landing_timestamp) AS homepage,
+COUNT(purchase_timestamp) AS purchased
+FROM ecommerce_funnel_staging2
+GROUP BY acquisition_channel;
