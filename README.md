@@ -71,7 +71,7 @@ Rather than importing the entire raw dataset directly into Power BI, I used MySQ
 <details>
   <summary>Click to view the PowerBI Dashboard</summary>
   
-- [PowerBI Dashboard](PowerBI/FUNNEL_ANALYSIS.png)
+- [PowerBI Dashboard](PowerBI/FUNNEL_ANALYSIS_DASHBOARD.png)
 
 </details>
   
