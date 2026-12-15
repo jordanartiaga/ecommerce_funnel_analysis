@@ -56,7 +56,7 @@ Rather than importing the entire raw dataset directly into Power BI, I used MySQ
 - [Funnel Analysis by Device](sql_query/sql_query_funnel_analysis_by_device)
 - [Acquisition Channel Analysis](sql_query/sql_query_acquisition_channel)
 - [Average Time on Page](sql_query/sql_query_avg_time)
-- [No Session Analysis](sql_query/sql_query_no_session)
+- [No. of Session Analysis](sql_query/sql_query_no_session)
 
 </details>
 
